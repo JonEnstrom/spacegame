@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    background: #000;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+#cockpit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: url('cockpit3.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+#controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+    font-size: 12px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.hud-line {
+    margin: 5px 0;
+}
+
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.crosshair-line {
+    position: absolute;
+    background: rgba(0, 255, 255, 0.6);
+    transition: background 0.2s;
+}
+
+.crosshair-h {
+    width: 20px;
+    height: 2px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.crosshair-v {
+    width: 2px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.crosshair-circle {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 2px solid rgba(0, 255, 255, 0.4);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: border-color 0.2s;
+}
+
+#crosshair.targeting .crosshair-line {
+    background: rgba(255, 165, 0, 0.8);
+}
+
+#crosshair.targeting .crosshair-circle {
+    border-color: rgba(255, 165, 0, 0.8);
+}
+
+#orbitPrompt {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #0f0;
+    text-shadow: 0 0 15px #0f0;
+    font-size: 18px;
+    font-weight: bold;
+    display: none;
+    z-index: 15;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 30px;
+    border: 2px solid #0f0;
+    border-radius: 10px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+#orbitStatus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #0ff;
+    text-shadow: 0 0 15px #0ff;
+    font-size: 16px;
+    display: none;
+    z-index: 15;
+    background: rgba(0, 20, 40, 0.9);
+    padding: 20px 40px;
+    border: 2px solid #0ff;
+    border-radius: 10px;
+    text-align: center;
+}
+
+#planetPanel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    max-height: 80vh;
+    background: rgba(0, 20, 40, 0.95);
+    border: 2px solid #0ff;
+    border-radius: 10px;
+    padding: 20px;
+    color: #0ff;
+    display: none;
+    z-index: 100;
+    overflow-y: auto;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+}
+
+#planetPanel.visible {
+    display: block;
+}
+
+.panel-header {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+    text-shadow: 0 0 10px #0ff;
+}
+
+.panel-section {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(0, 40, 60, 0.5);
+    border-radius: 5px;
+}
+
+.panel-section-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #ff0;
+    text-shadow: 0 0 8px #ff0;
+}
+
+.resource-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.resource-item:last-child {
+    border-bottom: none;
+}
+
+.ship-item {
+    padding: 8px;
+    margin: 5px 0;
+    background: rgba(0, 60, 80, 0.6);
+    border-left: 3px solid #0ff;
+    border-radius: 3px;
+}
+
+.ship-name {
+    font-weight: bold;
+    color: #fff;
+}
+
+.ship-cargo {
+    font-size: 12px;
+    margin-top: 5px;
+    color: #aaa;
+}
+
+#closePanel {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 30px;
+    background: rgba(0, 255, 255, 0.2);
+    border: 2px solid #0ff;
+    border-radius: 5px;
+    color: #0ff;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#closePanel:hover {
+    background: rgba(0, 255, 255, 0.4);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+}
+
+.planet-info {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.distance {
+    color: #ff0;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 255, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 255, 0.7);
+}

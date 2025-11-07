@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Explorer - Expanded Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    
+    <!-- Cockpit overlay -->
+    <div id="cockpit"></div>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div class="hud-line">SPEED: <span id="speed">0</span></div>
+        <div class="hud-line">POS: <span id="position">0, 0, 0</span></div>
+        <div class="hud-line">OBJECTS: <span id="objects">0</span></div>
+        <div class="hud-line">TARGET: <span id="target">NONE</span></div>
+        <div class="hud-line">SYSTEM: <span id="system">Unknown</span></div>
+        <div class="hud-line">STATUS: <span id="status">FREE FLIGHT</span></div>
+    </div>
+
+    <div id="controls">
+        CLICK TO LOCK MOUSE | W/S - Thrust +/- | A/D - Strafe | SPACE - Up | SHIFT - Down | LEFT CLICK - Interact | ESC - Unlock Mouse
+    </div>
+
+    <!-- Crosshair -->
+    <div id="crosshair">
+        <div class="crosshair-circle"></div>
+        <div class="crosshair-line crosshair-h"></div>
+        <div class="crosshair-line crosshair-v"></div>
+    </div>
+
+    <!-- Orbit Prompt -->
+    <div id="orbitPrompt">Press O to Enter Orbit</div>
+
+    <!-- Orbit Status -->
+    <div id="orbitStatus">
+        <div>ENTERING ORBIT...</div>
+        <div style="font-size: 12px; margin-top: 10px;">Click to exit orbit and resume control</div>
+    </div>
+
+    <!-- Planet Data Panel -->
+    <div id="planetPanel">
+        <div class="panel-header" id="planetName">Planet Name</div>
+        <div class="planet-info">
+            <span class="distance">Distance: <span id="planetDistance">0</span> units</span>
+        </div>
+        
+        <div class="panel-section">
+            <div class="panel-section-title">AVAILABLE RESOURCES</div>
+            <div id="resourcesList"></div>
+        </div>
+
+        <div class="panel-section">
+            <div class="panel-section-title">SHIPS IN ORBIT</div>
+            <div id="shipsList"></div>
+        </div>
+
+        <button id="closePanel">CLOSE</button>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Game modules -->
+    <script src="js/utils.js"></script>
+    <script src="js/ships.js"></script>
+    <script src="js/shaders.js"></script>
+    <script src="js/celestial.js"></script>
+    <script src="js/orbit.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/movement.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
