@@ -49,23 +49,21 @@ function createTradeShip() {
     engine2.position.set(1.2, -0.5, 4);
     shipGroup.add(engine2);
 
-    // Engine glow
-    const glowGeometry = new THREE.SphereGeometry(0.6, 8, 8);
-    const glowMaterial = new THREE.MeshBasicMaterial({ 
-        color: 0x00ffff,
-        transparent: true,
-        opacity: 0.6
-    });
-    
-    const glow1 = new THREE.Mesh(glowGeometry, glowMaterial);
-    glow1.position.set(-1.2, -0.5, 5);
-    glow1.scale.set(0.8, 0.8, 1.5);
-    shipGroup.add(glow1);
+    // Thruster exhaust with shader
+    const thrusterGeometry = createThrusterCone(4.0, 0.7, 0.4);
+    const thrusterMaterial1 = createThrusterMaterial(0x00bbff, 2.0);
+    const thrusterMaterial2 = createThrusterMaterial(0x00bbff, 2.0);
 
-    const glow2 = new THREE.Mesh(glowGeometry, glowMaterial);
-    glow2.position.set(1.2, -0.5, 5);
-    glow2.scale.set(0.8, 0.8, 1.5);
-    shipGroup.add(glow2);
+    const thruster1 = new THREE.Mesh(thrusterGeometry, thrusterMaterial1);
+    thruster1.position.set(-1.2, -0.5, 5);
+    shipGroup.add(thruster1);
+
+    const thruster2 = new THREE.Mesh(thrusterGeometry, thrusterMaterial2);
+    thruster2.position.set(1.2, -0.5, 5);
+    shipGroup.add(thruster2);
+
+    // Store thrusters for shader updates
+    shipGroup.userData.thrusters = [thruster1, thruster2];
 
     // Wings
     const wingGeometry = new THREE.BoxGeometry(8, 0.3, 3);
@@ -83,23 +81,34 @@ function createTradeShip() {
 
 // Update orbiting trade ships
 function updateTradeShips() {
+    const time = Date.now() * 0.001;
+
     tradeShips.forEach(ship => {
         const data = ship.userData;
         if (data.orbitPlanet) {
             data.orbitAngle += data.orbitSpeed;
-            
+
             const x = data.orbitPlanet.position.x + Math.cos(data.orbitAngle) * data.orbitRadius;
             const y = data.orbitPlanet.position.y + data.orbitHeight;
             const z = data.orbitPlanet.position.z + Math.sin(data.orbitAngle) * data.orbitRadius;
-            
+
             ship.position.set(x, y, z);
-            
+
             // Make ship face direction of travel
             ship.lookAt(
-                data.orbitPlanet.position.x + Math.cos(data.orbitAngle + 0.1) * data.orbitRadius,
+                data.orbitPlanet.position.x + Math.cos(data.orbitAngle - 0.1) * data.orbitRadius,
                 y,
-                data.orbitPlanet.position.z + Math.sin(data.orbitAngle + 0.1) * data.orbitRadius
+                data.orbitPlanet.position.z + Math.sin(data.orbitAngle - 0.1) * data.orbitRadius
             );
+        }
+
+        // Update thruster shaders
+        if (data.thrusters) {
+            data.thrusters.forEach(thruster => {
+                if (thruster.material.uniforms) {
+                    thruster.material.uniforms.time.value = time;
+                }
+            });
         }
     });
 }
